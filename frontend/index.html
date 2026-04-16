@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pear Media App</title>
+</head>
+<body>
+  <h1>Pear Media Assignment</h1>
+  <input id="text" placeholder="Enter text"/>
+  <button onclick="send()">Enhance</button>
+  <p id="output"></p>
+
+<script>
+async function send() {
+  const text = document.getElementById("text").value;
+  const res = await fetch("http://localhost:5000/enhance", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ text })
+  });
+  const data = await res.json();
+  document.getElementById("output").innerText = data.enhanced;
+}
+</script>
+</body>
+</html>
